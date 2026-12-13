@@ -1,0 +1,32 @@
+@use 'colors' as *;
+
+:root {
+  --bg: #{$bg};
+  --text: #{$text};
+  --muted: #{$muted};
+  --card: #{$card};
+  --border: #{$border};
+  --accent: #{$accent};
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}

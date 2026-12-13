@@ -4,6 +4,9 @@
   "description": "Final project for the JavaScript course(Uni). A minimal online store in pure JavaScript using fakestoreapi.com",
   "main": "index.js",
   "scripts": {
+    "sass": "sass src/styles/main.scss src/styles/main.css --no-source-map",
+    "sass:watch": "sass --watch src/styles/main.scss:src/styles/main.css --no-source-map",
+    "format": "prettier --write \"**/*.{js,css,scss,html}\"",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -16,5 +19,10 @@
   "bugs": {
     "url": "https://github.com/radm1la/minishop-js/issues"
   },
-  "homepage": "https://github.com/radm1la/minishop-js#readme"
+  "homepage": "https://github.com/radm1la/minishop-js#readme",
+  "type": "module",
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "sass": "^1.109.0"
+  }
 }

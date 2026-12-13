@@ -1,0 +1,26 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 72px;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--border);
+
+  nav {
+    display: flex;
+    gap: 20px;
+  }
+
+  .logo {
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  .badge {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+}
