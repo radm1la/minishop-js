@@ -1,0 +1,20 @@
+{
+  "name": "minishop",
+  "version": "1.0.0",
+  "description": "Final project for the JavaScript course(Uni). A minimal online store in pure JavaScript using fakestoreapi.com",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/radm1la/minishop-js.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/radm1la/minishop-js/issues"
+  },
+  "homepage": "https://github.com/radm1la/minishop-js#readme"
+}
