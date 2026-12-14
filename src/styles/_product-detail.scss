@@ -1,0 +1,43 @@
+@use 'functions' as *;
+@use 'mixins' as *;
+
+.back-link {
+    display: inline-block;
+    margin-bottom: rem(20);
+    color: var(--muted);
+    transition: color 0.15s;
+
+    &:hover {
+        color: var(--accent);
+    }
+}
+
+.detail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(rem(300), 1fr));
+    gap: rem(40);
+
+    .thumb {
+        aspect-ratio: 1 / 1;
+    }
+
+    &__category {
+        margin: 0 0 rem(8);
+        text-transform: uppercase;
+        font-size: rem(13);
+        color: var(--muted);
+    }
+
+    &__price {
+        font-size: rem(28);
+        margin: 0 0 rem(16);
+    }
+
+    &__buy {
+        @include flex(rem(12));
+
+        .field {
+            width: rem(80);
+        }
+    }
+}

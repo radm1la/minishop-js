@@ -1,0 +1,50 @@
+@use 'functions' as *;
+@use 'mixins' as *;
+
+.cart-row {
+  @include flex(rem(16));
+  flex-wrap: wrap;
+  padding: rem(16) 0;
+  border-bottom: 1px solid var(--border);
+
+  .thumb {
+    width: rem(80);
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    flex: 1;
+    min-width: rem(180);
+    font-weight: 600;
+  }
+
+  &__qty {
+    @include flex(rem(8));
+  }
+
+  &__price {
+    min-width: rem(80);
+    text-align: right;
+    font-weight: 700;
+  }
+}
+
+.cart-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: rem(12);
+  padding-top: rem(24);
+
+  &__total {
+    font-size: rem(22);
+    font-weight: 700;
+    margin: 0;
+  }
+
+  &__actions {
+    @include flex(rem(12));
+    flex-wrap: wrap;
+  }
+}

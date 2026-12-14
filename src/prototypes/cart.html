@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiniShop - Cart</title>
+    <link rel="stylesheet" href="../styles/main.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="products.html" class="logo">MiniShop</a>
+      <nav>
+        <a href="products.html">Products</a>
+        <a href="cart.html" class="active">Cart <span class="badge">3</span></a>
+        <a href="login.html">Login</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Your cart</h1>
+
+      <div class="cart-row">
+        <div class="thumb"></div>
+        <span class="cart-row__title">Fjallraven Foldsack No. 1 Backpack</span>
+        <div class="cart-row__qty">
+          <button class="btn btn--ghost" type="button" aria-label="Decrease quantity">&minus;</button>
+          <span>1</span>
+          <button class="btn btn--ghost" type="button" aria-label="Increase quantity">+</button>
+        </div>
+        <span class="cart-row__price">$109.95</span>
+        <button class="btn btn--ghost" type="button">Remove</button>
+      </div>
+
+      <div class="cart-row">
+        <div class="thumb"></div>
+        <span class="cart-row__title">Slim Fit Premium T-Shirts</span>
+        <div class="cart-row__qty">
+          <button class="btn btn--ghost" type="button" aria-label="Decrease quantity">&minus;</button>
+          <span>2</span>
+          <button class="btn btn--ghost" type="button" aria-label="Increase quantity">+</button>
+        </div>
+        <span class="cart-row__price">$44.60</span>
+        <button class="btn btn--ghost" type="button">Remove</button>
+      </div>
+
+      <div class="cart-summary">
+        <p class="cart-summary__total">Total: $154.55</p>
+        <div class="cart-summary__actions">
+          <button class="btn btn--ghost" type="button">Clear cart</button>
+          <button class="btn" type="button">Checkout</button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

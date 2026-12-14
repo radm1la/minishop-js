@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiniShop - Products</title>
+    <link rel="stylesheet" href="../styles/main.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="products.html" class="logo">MiniShop</a>
+      <nav>
+        <a href="products.html" class="active">Products</a>
+        <a href="cart.html">Cart <span class="badge">3</span></a>
+        <a href="login.html">Login</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="toolbar">
+        <input class="field" type="search" placeholder="Search products..." aria-label="Search products" />
+        <select class="field" aria-label="Category">
+          <option>All categories</option>
+          <option>Men's clothing</option>
+          <option>Jewelery</option>
+          <option>Electronics</option>
+        </select>
+        <select class="field" aria-label="Sort">
+          <option>Sort by</option>
+          <option>Price: low to high</option>
+          <option>Price: high to low</option>
+          <option>Rating</option>
+        </select>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <a href="product.html">
+            <div class="thumb"></div>
+            <h3 class="card__title">Fjallraven Foldsack No. 1 Backpack</h3>
+          </a>
+          <p class="price">$109.95</p>
+          <button class="btn" type="button">Add to cart</button>
+        </article>
+
+        <article class="card">
+          <a href="product.html">
+            <div class="thumb"></div>
+            <h3 class="card__title">Slim Fit Premium T-Shirts</h3>
+          </a>
+          <p class="price">$22.30</p>
+          <button class="btn" type="button">Add to cart</button>
+        </article>
+
+        <article class="card">
+          <a href="product.html">
+            <div class="thumb"></div>
+            <h3 class="card__title">Mens Cotton Jacket</h3>
+          </a>
+          <p class="price">$55.99</p>
+          <button class="btn" type="button">Add to cart</button>
+        </article>
+
+        <article class="card">
+          <a href="product.html">
+            <div class="thumb"></div>
+            <h3 class="card__title">WD 2TB Portable Hard Drive</h3>
+          </a>
+          <p class="price">$64.00</p>
+          <button class="btn" type="button">Add to cart</button>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

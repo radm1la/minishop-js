@@ -1,0 +1,72 @@
+@use 'functions' as *;
+@use 'mixins' as *;
+
+.toolbar {
+    @include flex(rem(12));
+    flex-wrap: wrap;
+    margin-bottom: rem(24);
+
+    .field:first-child {
+        flex: 1;
+        min-width: rem(200);
+    }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(rem(240), 1fr));
+    gap: rem(20);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: rem(8);
+    padding: rem(16);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: rem(12);
+
+    &__title {
+        font-size: rem(15);
+        line-height: rem(20);
+        height: rem(40);
+        overflow: hidden;
+        margin: rem(4) 0 0;
+    }
+
+    .btn {
+        margin-top: auto;
+    }
+
+    transition: border-color 0.15s,
+    transform 0.15s,
+    box-shadow 0.15s;
+
+    &:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+        box-shadow: 0 rem(6) rem(16) rgba(0, 0, 0, 0.08);
+    }
+
+    a:hover &__title {
+        color: var(--accent);
+    }
+}
+
+.thumb {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: var(--border);
+    border-radius: rem(8);
+}
+
+.price {
+    font-weight: 700;
+    margin: 0;
+}
+
+.muted {
+    color: var(--muted);
+}

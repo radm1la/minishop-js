@@ -1,0 +1,11 @@
+@mixin flex($gap: 0, $align: center) {
+  display: flex;
+  align-items: $align;
+  gap: $gap;
+}
+
+@mixin respond($max-width: 40rem) {
+  @media (max-width: $max-width) {
+    @content;
+  }
+}

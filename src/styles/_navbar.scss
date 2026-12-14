@@ -1,26 +1,54 @@
+@use 'functions' as *;
+@use 'mixins' as *;
+
 .navbar {
-  display: flex;
+  @include flex;
   justify-content: space-between;
-  align-items: center;
-  height: 72px;
-  padding: 0 32px;
+  min-height: rem(72);
+  padding: 0 rem(32);
   border-bottom: 1px solid var(--border);
 
+  @include respond {
+    padding: 0 rem(16);
+  }
+
   nav {
-    display: flex;
-    gap: 20px;
+    @include flex(rem(8));
+
+    a {
+      padding: rem(6) rem(10);
+      border-radius: rem(8);
+      transition:
+        background-color 0.15s,
+        color 0.15s;
+
+      &:hover {
+        background: var(--card);
+        color: var(--accent);
+      }
+
+      &.active {
+        color: var(--accent);
+        font-weight: 600;
+      }
+    }
   }
 
   .logo {
     font-weight: 700;
-    font-size: 20px;
+    font-size: rem(20);
+    transition: color 0.15s;
+
+    &:hover {
+      color: var(--accent);
+    }
   }
 
   .badge {
     background: var(--accent);
     color: #fff;
     border-radius: 999px;
-    padding: 0 8px;
-    font-size: 13px;
+    padding: 0 rem(8);
+    font-size: rem(13);
   }
 }
