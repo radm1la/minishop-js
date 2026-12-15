@@ -1,4 +1,4 @@
-import { View } from "./view.js";
+import { View } from "./View.js";
 
 export class ProductView extends View{
     async render(){

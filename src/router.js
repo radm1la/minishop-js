@@ -1,4 +1,4 @@
-import { View } from "./views/view.js";
+import { View } from "./views/View.js";
 
 export class Router {
     constructor(root, routes) {
