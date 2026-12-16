@@ -1,27 +1,30 @@
 export class View {
-  constructor(root, parem) {
-    this.root = root;
-    this.parem = parem;
-  }
+    constructor(root, parem) {
+        this.root = root;
+        this.parem = parem;
+    }
 
-  async render() {
-    throw new Error('render() must be implemented by the subclass');
-  }
+    async render() {
+        throw new Error('render() must be implemented by the subclass');
+    }
 
-  destroy() {}
+    destroy() { }
 
-  showLoading() {
-    const note = document.createElement('p');
-    note.className = 'status';
-    note.textContent = 'Loading...';
-    this.root.replaceChildren(note);
-  }
+    createStatus(text, isError = false) {
+        const note = document.createElement('p');
+        note.className = isError ? 'status status--error' : 'status';
+        if (isError) note.setAttribute('role', 'alert');
+        note.textContent = text;
+        return note;
+    }
 
-  showError(msg) {
-    const note = document.createElement('p');
-    note.classList('status', 'status--error');
-    note.setAttribute('role', 'alert');
-    note.textContent = `Something went wrong: ${msg}`;
-    this.root.textContent.replaceChildren(note);
-  }
+    showLoading() {
+        this.root.replaceChildren(this.createStatus('Loading...'));
+    }
+
+    showError(message) {
+        this.root.replaceChildren(
+            this.createStatus(`Something went wrong: ${message}`, true)
+        );
+    }
 }

@@ -4,32 +4,101 @@ import { Product } from '../models/Product.js';
 import { createProductCard } from '../components/productCard.js';
 
 export class ProductsView extends View {
-  products = [];
-  categories = [];
-  async render() {
-    this.showLoading();
-    try {
-      const [rawProducts, categories] = await Promise.all([
-        getProducts(),
-        getCategories(),
-      ]);
+    products = [];
+    categories = [];
+    searchInput = null;
+    selectedCategory = null;
+    sortOption = null;
 
-      const products = rawProducts.map((pr) => Product.fromApi(pr));
-      this.products = products;
-      this.categories = categories;
+    renderGrid(list) {
+        if (list.length === 0) {
+            this.grid.replaceChildren(this.createStatus('No products found.'));
+            return;
+        }
 
-      const heading = document.createElement('h1');
-      heading.textContent = 'All Products';
-
-      const grid = document.createElement('div');
-      grid.className = 'grid';
-
-      const cards = this.products.map((pr) => createProductCard(pr));
-      grid.append(...cards);
-
-      this.root.replaceChildren(heading, grid);
-    } catch (error) {
-      this.showError(error.message);
+        this.grid.replaceChildren(...list.map((p) => createProductCard(p)));
     }
-  }
+
+    applyFilters() {
+        const searchQuery = this.searchInput.value.trim().toLowerCase();
+        const category = this.selectedCategory.value;
+        const sort = this.sortOption.value;
+
+        const result = this.products.filter((pr) =>
+            (category === 'all' || pr.category === category) &&
+            pr.title.toLowerCase().includes(searchQuery)
+        )
+
+        switch (sort) {
+            case 'price-asc':
+                result.sort((a, b) => a.price - b.price);
+                break;
+            case 'price-desc':
+                result.sort((a, b) => b.price - a.price);
+                break;
+            case 'rating':
+                result.sort((a, b) => (b.rating?.rate ?? b.rating ?? 0) - (a.rating?.rate ?? a.rating ?? 0));
+                break;
+            default:
+                break;
+        }
+
+        this.renderGrid(result);
+    }
+
+    async render() {
+        this.showLoading();
+        try {
+            const [rawProducts, categories] = await Promise.all([
+                getProducts(),
+                getCategories(),
+            ]);
+
+            this.products = rawProducts.map((pr) => Product.fromApi(pr));
+            this.categories = categories;
+
+            const heading = document.createElement('h1');
+            heading.textContent = 'All Products';
+
+            //toolbar
+            const toolbar = document.createElement('div');
+            toolbar.className = 'toolbar';
+
+            toolbar.innerHTML = `
+        <input class="field" type="search" placeholder="Search products..." aria-label="Search products" />
+            <select class="field" aria-label="Category">
+                <option value="all">All categories</option>
+                ${this.categories.map((cat) => `<option value="${cat}">${cat}</option>`).join('')}
+             </select>
+             <select class="field" aria-label="Sort">
+                <option value="default">Sort by</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="rating">Rating</option>
+             </select>
+            `;
+
+            //filtering
+            const searchInput = toolbar.querySelector('input[type="search"]');
+            const selectedCategory = toolbar.querySelector('select[aria-label="Category"]');
+            const sortOption = toolbar.querySelector('select[aria-label="Sort"]');
+
+            this.searchInput = searchInput;
+            this.selectedCategory = selectedCategory;
+            this.sortOption = sortOption;
+
+            searchInput.addEventListener('input',()=> this.applyFilters());
+            selectedCategory.addEventListener('change',()=> this.applyFilters());
+            sortOption.addEventListener('change',()=> this.applyFilters());
+
+            //building temaplate
+            this.grid = document.createElement('div');
+            this.grid.className = 'grid';
+
+            this.root.replaceChildren(heading, toolbar, this.grid);
+            this.renderGrid(this.products);
+        } catch (error) {
+            this.showError(error.message);
+        }
+    }
 }
