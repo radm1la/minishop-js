@@ -1,40 +1,40 @@
 @use 'functions' as *;
 
 .field {
-    min-height: rem(44);
-    padding: 0 rem(12);
-    border: 1px solid var(--border);
-    border-radius: rem(8);
-    background: var(--card);
-    color: var(--text);
-    font: inherit;
-    transition: border-color 0.15s;
+  min-height: rem(44);
+  padding: 0 rem(12);
+  border: 1px solid var(--border);
+  border-radius: rem(8);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.15s;
 
-    &:hover {
-        border-color: var(--muted);
-    }
+  &:hover {
+    border-color: var(--muted);
+  }
 
-    &:focus {
-        border-color: var(--accent);
-    }
+  &:focus {
+    border-color: var(--accent);
+  }
 }
 
 .form-group {
-    margin-bottom: rem(16);
+  margin-bottom: rem(16);
 
-    label {
-        display: block;
-        font-weight: 600;
-        margin-bottom: rem(6);
-    }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: rem(6);
+  }
 
-    .field {
-        width: 100%;
-    }
+  .field {
+    width: 100%;
+  }
 }
 
 .error-text {
-    color: #b42318;
-    font-size: rem(14);
-    margin: rem(6) 0 0;
+  color: #b42318;
+  font-size: rem(14);
+  margin: rem(6) 0 0;
 }

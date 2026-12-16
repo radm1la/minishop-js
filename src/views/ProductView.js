@@ -1,7 +1,7 @@
-import { View } from "./View.js";
+import { View } from './View.js';
 
-export class ProductView extends View{
-    async render(){
-        this.root.innerHTML = ''
-    }
+export class ProductView extends View {
+  async render() {
+    this.root.innerHTML = '';
+  }
 }

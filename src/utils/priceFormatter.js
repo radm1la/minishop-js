@@ -1,1 +1,1 @@
-export const formattPrice =(price)=> `$${price.toFixed(2)}`;
+export const formattPrice = (price) => `$${price.toFixed(2)}`;

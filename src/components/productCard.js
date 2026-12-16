@@ -1,38 +1,38 @@
-import { Product } from "../models/Product.js"
+import { Product } from '../models/Product.js';
 
 export function createProductCard(product) {
-    if (!(product instanceof Product)) {
-        throw new Error('Product must be instance of Product');
-    }
+  if (!(product instanceof Product)) {
+    throw new Error('Product must be instance of Product');
+  }
 
-    const cardElem = document.createElement('article');
-    cardElem.className = 'card';
+  const cardElem = document.createElement('article');
+  cardElem.className = 'card';
 
-    const img = document.createElement('img');
-    img.src = product.image;
-    img.alt = `${product.title} Image`;
-    img.className = 'thumb';
-    img.loading = 'lazy';
+  const img = document.createElement('img');
+  img.src = product.image;
+  img.alt = `${product.title} Image`;
+  img.className = 'thumb';
+  img.loading = 'lazy';
 
-    const h3 = document.createElement('h3');
-    h3.className = 'card__title';
-    h3.textContent = product.title;
+  const h3 = document.createElement('h3');
+  h3.className = 'card__title';
+  h3.textContent = product.title;
 
-    const link = document.createElement('a');
-    link.href = `#/product/${product.id}`;
-    link.append(img,h3);
+  const link = document.createElement('a');
+  link.href = `#/product/${product.id}`;
+  link.append(img, h3);
 
-    const p = document.createElement('p');
-    p.className='price';
-    p.textContent = product.formattedPrice;
+  const p = document.createElement('p');
+  p.className = 'price';
+  p.textContent = product.formattedPrice;
 
-    const button = document.createElement('button');
-    button.className = 'btn';
-    button.type = 'button';
-    button.dataset.productId = product.id;
-    button.textContent = 'Add to cart';
+  const button = document.createElement('button');
+  button.className = 'btn';
+  button.type = 'button';
+  button.dataset.productId = product.id;
+  button.textContent = 'Add to cart';
 
-    cardElem.append(link,p,button);
+  cardElem.append(link, p, button);
 
-    return cardElem;
+  return cardElem;
 }
