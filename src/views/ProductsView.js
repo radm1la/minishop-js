@@ -2,6 +2,7 @@ import { View } from './View.js';
 import { getCategories, getProducts } from '../api/api.js';
 import { Product } from '../models/Product.js';
 import { createProductCard } from '../components/productCard.js';
+import { debounce } from '../utils/debounce.js';
 
 export class ProductsView extends View {
     products = [];
@@ -37,7 +38,7 @@ export class ProductsView extends View {
                 result.sort((a, b) => b.price - a.price);
                 break;
             case 'rating':
-                result.sort((a, b) => (b.rating?.rate ?? b.rating ?? 0) - (a.rating?.rate ?? a.rating ?? 0));
+                result.sort((a, b) => (b.rating.rate - a.rating?.rate));
                 break;
             default:
                 break;
@@ -87,9 +88,10 @@ export class ProductsView extends View {
             this.selectedCategory = selectedCategory;
             this.sortOption = sortOption;
 
-            searchInput.addEventListener('input',()=> this.applyFilters());
-            selectedCategory.addEventListener('change',()=> this.applyFilters());
-            sortOption.addEventListener('change',()=> this.applyFilters());
+            //event listeners
+            searchInput.addEventListener('input', () => debounce(() => this.applyFilters()));
+            selectedCategory.addEventListener('change', () => this.applyFilters());
+            sortOption.addEventListener('change', () => this.applyFilters());
 
             //building temaplate
             this.grid = document.createElement('div');
