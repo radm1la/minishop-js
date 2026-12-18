@@ -29,6 +29,9 @@ export function createProductCard(product) {
   const link = document.createElement('a');
   link.href = `#/product/${product.id}`;
   link.append(img, h3);
+  link.addEventListener('click', (event) => {
+    event.stopPropagation();
+  });
 
   const p = document.createElement('p');
   p.className = 'price';
