@@ -23,7 +23,7 @@ setTheme(getTheme());
   };
 
   document.addEventListener('DOMContentLoaded', () => {
-    //theme changing
+    // theme changing
     const themeBtn = document.querySelector('#theme-toggle');
 
     const updateThemeButton = (theme) => {
@@ -36,7 +36,7 @@ setTheme(getTheme());
       updateThemeButton(toggleTheme());
     });
 
-    //back to top btn
+    // back to top button
     const backToTopBtn = document.getElementById('back-to-top');
 
     const updateBackToTopVisibility = () => {
@@ -58,7 +58,16 @@ setTheme(getTheme());
 
     updateBackToTopVisibility();
 
-    //cart related logic
+    // keyboard events
+    const handleKeydown = (event) => {
+      if (event.key === 'Escape' && location.hash.startsWith('#/product/')) {
+        location.hash = '#/';
+      }
+    };
+
+    document.addEventListener('keydown', handleKeydown);
+
+    // cart related logic
     updateCartCount(getCart());
     onCartChange(updateCartCount);
 
