@@ -103,7 +103,7 @@ export class ProductsView extends View {
       this.grid = document.createElement('div');
       this.grid.className = 'grid';
 
-      // Capture clicks before they reach the product card.
+      //capturing
       this.grid.addEventListener(
         'click',
         (event) => {
