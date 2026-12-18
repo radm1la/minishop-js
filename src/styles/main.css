@@ -63,9 +63,7 @@ main {
 .navbar nav a {
   padding: 0.375rem 0.625rem;
   border-radius: 0.5rem;
-  transition:
-    background-color 0.15s,
-    color 0.15s;
+  transition: background-color 0.15s, color 0.15s;
 }
 .navbar nav a:hover {
   background: var(--card);
@@ -101,10 +99,7 @@ main {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  transition:
-    background-color 0.15s,
-    border-color 0.15s,
-    transform 0.1s;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
 }
 .btn:hover {
   background: var(--accent-hover);
@@ -200,10 +195,7 @@ main {
   margin-top: auto;
 }
 .card {
-  transition:
-    border-color 0.15s,
-    transform 0.15s,
-    box-shadow 0.15s;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
 }
 .card:hover {
   border-color: var(--accent);
@@ -248,6 +240,9 @@ a:hover .card__title {
 }
 .detail .thumb {
   aspect-ratio: 1/1;
+}
+.detail .stars {
+  color: #f59e0b;
 }
 .detail__category {
   margin: 0 0 0.5rem;
