@@ -1,4 +1,5 @@
 import { View } from './views/View.js';
+import { getToken } from './services/auth.service.js';
 
 export class Router {
   constructor(root, routes) {
@@ -15,6 +16,12 @@ export class Router {
   async navigate() {
     //მაგ: "#/product/5" -> "product/5" -> name = "product", param = "5"
     const [name = '', parem] = location.hash.slice(2).split('/');
+
+    if (name === 'cart' && !getToken()) {
+      location.hash = '#/login';
+      return;
+    }
+
     const ViewClass = this.routes[name] ?? this.routes[''];
     const view = new ViewClass(this.root, parem);
 
@@ -31,10 +38,12 @@ export class Router {
   highlightLink(name) {
     const section = name === 'product' ? '' : name;
     document.querySelectorAll('.navbar nav a').forEach((link) => {
-      link.classList.toggle(
-        'active',
-        link.getAttribute('href') === `#/${section}`
-      );
+      const href = link.getAttribute('href');
+      link.classList.toggle('active', href === `#/${section}`);
+
+      if (href === '#/login') {
+        link.textContent = getToken() ? 'Profile' : 'Login';
+      }
     });
   }
 }
