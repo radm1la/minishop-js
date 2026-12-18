@@ -18,12 +18,21 @@ setTheme(getTheme());
     login: LoginView,
   };
 
+  //functions
   const updateCartCount = (cart) => {
     const cartCount = document.getElementById('cart-count');
     if (cartCount) cartCount.textContent = String(cart.count);
   };
 
+  const updateBackToTopVisibility = () => {
+    if (backToTopBtn) {
+      backToTopBtn.hidden = window.scrollY <= 300;
+    }
+  };
+
+
   document.addEventListener('DOMContentLoaded', () => {
+    //theme changing
     const themeBtn = document.querySelector('#theme-toggle');
 
     const updateThemeButton = (theme) => {
@@ -36,6 +45,31 @@ setTheme(getTheme());
       updateThemeButton(toggleTheme());
     });
 
+    //back to top btn
+    const backToTopBtn = document.getElementById('back-to-top');
+
+    const updateBackToTopVisibility = () => {
+      if (backToTopBtn) {
+        backToTopBtn.hidden = window.scrollY <= 300;
+      }
+    };
+
+    window.addEventListener(
+      'scroll',
+      updateBackToTopVisibility,
+      { passive: true }
+    );
+
+    backToTopBtn?.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      });
+    });
+
+    updateBackToTopVisibility();
+
+    //cart related logic
     updateCartCount(getCart());
     onCartChange(updateCartCount);
 

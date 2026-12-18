@@ -387,3 +387,27 @@ a:hover .card__title {
     transform: translateY(0);
   }
 }
+.back-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.back-to-top:hover {
+  background: var(--accent-hover);
+}
+.back-to-top:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+.back-to-top[hidden] {
+  display: none;
+}
