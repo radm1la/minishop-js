@@ -2,7 +2,6 @@ import { getCart } from '../services/cart.service.js';
 import { View } from './View.js';
 import { saveCart } from '../services/cart.service.js';
 import { formattPrice } from '../utils/priceFormatter.js';
-import { act } from 'react';
 
 function createCartRow(item) {
   return `
