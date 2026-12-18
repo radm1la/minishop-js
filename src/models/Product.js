@@ -32,4 +32,13 @@ export class Product {
   static fromApi(data) {
     return new Product(data);
   }
+
+  toCartItem() {
+    return {
+      id: this.id,
+      title: this.title,
+      price: this.price,
+      image: this.image,
+    };
+  }
 }

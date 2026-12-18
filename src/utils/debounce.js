@@ -4,6 +4,6 @@ export function debounce(func,delay = 250){
 
     return (...args)=>{
         clearTimeout(timer);
-        timer = setTimeout(()=> func(...args,delay));
+        timer = setTimeout(()=> func(...args),delay);
     }
 }

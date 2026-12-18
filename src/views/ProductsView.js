@@ -3,6 +3,7 @@ import { getCategories, getProducts } from '../api/api.js';
 import { Product } from '../models/Product.js';
 import { createProductCard } from '../components/productCard.js';
 import { debounce } from '../utils/debounce.js';
+import { getCart, saveCart } from '../services/cart.service.js';
 
 export class ProductsView extends View {
     products = [];
@@ -88,14 +89,31 @@ export class ProductsView extends View {
             this.selectedCategory = selectedCategory;
             this.sortOption = sortOption;
 
-            //event listeners
-            searchInput.addEventListener('input', () => debounce(() => this.applyFilters()));
+            //event listeners of filtering
+            const debounceSearch = debounce(()=> this.applyFilters(),250);
+
+            searchInput.addEventListener('input', debounceSearch);
             selectedCategory.addEventListener('change', () => this.applyFilters());
             sortOption.addEventListener('change', () => this.applyFilters());
 
             //building temaplate
             this.grid = document.createElement('div');
             this.grid.className = 'grid';
+
+            //click on buttons
+            this.grid.addEventListener('click', (event) => {
+                const btn = event.target.closest('[data-product-id]');
+                if (!btn) return;
+
+                const id = Number(btn.dataset.productId);
+                const targetProduct = this.products.find((pr) => pr.id === id);
+                if (!targetProduct) return;
+
+                getCart().add(targetProduct.toCartItem());
+                saveCart();
+                console.log(getCart().count);
+            });
+
 
             this.root.replaceChildren(heading, toolbar, this.grid);
             this.renderGrid(this.products);
