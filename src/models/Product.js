@@ -1,8 +1,20 @@
 import { formattPrice } from '../utils/priceFormatter.js';
 
+/**
+ * @typedef {Object} ProductData
+ * @property {number} id
+ * @property {string} title
+ * @property {number} price
+ * @property {string} description
+ * @property {string} category
+ * @property {string} image
+ * @property {{ rate: number, count: number }} rating
+ */
+
 export class Product {
   #price = 0;
 
+  /** @param {ProductData} data */
   constructor({ id, title, price, description, category, image, rating }) {
     this.id = id;
     this.title = title;
@@ -29,6 +41,10 @@ export class Product {
     return formattPrice(this.#price);
   }
 
+  /**
+   * @param {ProductData} data
+   * @returns {Product}
+   */
   static fromApi(data) {
     return new Product(data);
   }
