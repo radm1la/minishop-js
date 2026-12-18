@@ -9,7 +9,6 @@ import { getTheme, setTheme, toggleTheme } from './services/theme.service.js';
 
 setTheme(getTheme());
 
-
 (() => {
   const routes = {
     '': ProductsView,
@@ -46,11 +45,9 @@ setTheme(getTheme());
       }
     };
 
-    window.addEventListener(
-      'scroll',
-      updateBackToTopVisibility,
-      { passive: true }
-    );
+    window.addEventListener('scroll', updateBackToTopVisibility, {
+      passive: true,
+    });
 
     backToTopBtn?.addEventListener('click', () => {
       window.scrollTo({
