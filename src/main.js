@@ -3,14 +3,32 @@ import { ProductsView } from './views/ProductsView.js';
 import { ProductView } from './views/ProductView.js';
 import { CartView } from './views/CartView.js';
 import { LoginView } from './views/LoginView.js';
+import { getCart, onCartChange, reloadCart } from './services/cart.service.js';
+import { STORAGE_KEYS } from './config/constants.js';
 
-const routes = {
-  '': ProductsView,
-  product: ProductView,
-  cart: CartView,
-  login: LoginView,
-};
+(() => {
+  const routes = {
+    '': ProductsView,
+    product: ProductView,
+    cart: CartView,
+    login: LoginView,
+  };
 
-document.addEventListener('DOMContentLoaded', async () => {
-  new Router(document.getElementById('app'), routes).start();
-});
+  const updateCartCount = (cart) => {
+    const cartCount = document.getElementById('cart-count');
+    if (cartCount) cartCount.textContent = String(cart.count);
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    updateCartCount(getCart());
+    onCartChange(updateCartCount);
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEYS.cart) {
+        reloadCart();
+      }
+    });
+
+    new Router(document.getElementById('app'), routes).start();
+  });
+})();
