@@ -32,6 +32,22 @@
         font-weight: 600;
       }
     }
+
+    .theme-toggle {
+      background: none;
+      border: none;
+      padding: rem(6) rem(10);
+      font: inherit;
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: rem(4);
+      cursor: pointer;
+      transition: color 0.15s;
+
+      &:hover {
+        color: var(--accent);
+      }
+    }
   }
 
   .logo {
@@ -51,4 +67,5 @@
     padding: 0 rem(8);
     font-size: rem(13);
   }
+
 }
