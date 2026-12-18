@@ -8,6 +8,14 @@ export function createProductCard(product) {
   const cardElem = document.createElement('article');
   cardElem.className = 'card';
 
+  //mouse events
+  cardElem.addEventListener('mouseenter', () => {
+    cardElem.classList.add('is-hovered');
+  });
+  cardElem.addEventListener('mouseleave', () => {
+    cardElem.classList.remove('is-hovered');
+  });
+
   const img = document.createElement('img');
   img.src = product.image;
   img.alt = `${product.title} Image`;

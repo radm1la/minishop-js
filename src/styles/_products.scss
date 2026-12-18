@@ -44,7 +44,8 @@
     transform 0.15s,
     box-shadow 0.15s;
 
-  &:hover {
+  &.is-hovered,
+  &:focus-within {
     border-color: var(--accent);
     transform: translateY(-2px);
     box-shadow: 0 rem(6) rem(16) rgba(0, 0, 0, 0.08);
