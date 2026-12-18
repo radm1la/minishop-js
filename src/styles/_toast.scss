@@ -1,0 +1,28 @@
+@use 'functions' as *;
+
+.toast {
+  position: fixed;
+  top: rem(24);
+  right: rem(24);
+  z-index: 1000;
+  padding: rem(12) rem(20);
+  background-color: var(--text);
+  color: var(--bg);
+  border-radius: rem(8);
+  box-shadow: 0 rem(4) rem(12) rgba(0, 0, 0, 0.2);
+  font-size: rem(15);
+  font-weight: 500;
+  pointer-events: none;
+  animation: toast-in 0.2s ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(rem(-10));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

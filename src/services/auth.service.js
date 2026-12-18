@@ -1,3 +1,4 @@
+import { Toast } from "../components/Toast.js";
 import { STORAGE_KEYS } from "../config/constants.js";
 
 let authToken = null;
@@ -14,6 +15,7 @@ export function getToken(){
 export function logout(){
     authToken = null;
     sessionStorage.removeItem(STORAGE_KEYS.username);
+    new Toast('You logged out, Bye Bye!').show();
 }
 
 export function getUsername(){

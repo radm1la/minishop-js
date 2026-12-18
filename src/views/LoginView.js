@@ -1,6 +1,7 @@
 import { getToken, logout, getUsername, setToken } from '../services/auth.service.js';
 import { View } from './View.js';
 import { loginUser } from '../api/api.js';
+import { Toast } from '../components/Toast.js';
 
 export class LoginView extends View {
   isDirty = false;
@@ -97,6 +98,7 @@ export class LoginView extends View {
         setToken(data.token, username);
         this.isDirty = false;
         location.hash = '#/';
+        new Toast('Welcome Back! <3 ').show();
       } catch (error) {
         formError.textContent = `Login failed: ${error.message}`;
         formError.hidden = false;
