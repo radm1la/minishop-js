@@ -16,7 +16,13 @@ export class Product {
 
   /** @param {ProductData} data */
   constructor({ id, title, price, description, category, image, rating }) {
-    this.id = id;
+    Object.defineProperty(this, 'id', {
+      value: id,
+      writable: false,
+      enumerable: true,
+      configurable: false,
+    });
+
     this.title = title;
     this.price = price;
     this.description = description;
