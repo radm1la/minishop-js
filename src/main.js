@@ -18,18 +18,10 @@ setTheme(getTheme());
     login: LoginView,
   };
 
-  //functions
   const updateCartCount = (cart) => {
     const cartCount = document.getElementById('cart-count');
     if (cartCount) cartCount.textContent = String(cart.count);
   };
-
-  const updateBackToTopVisibility = () => {
-    if (backToTopBtn) {
-      backToTopBtn.hidden = window.scrollY <= 300;
-    }
-  };
-
 
   document.addEventListener('DOMContentLoaded', () => {
     //theme changing

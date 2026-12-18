@@ -7,7 +7,9 @@
     "sass": "sass src/styles/main.scss src/styles/main.css --no-source-map",
     "sass:watch": "sass --watch src/styles/main.scss:src/styles/main.css --no-source-map",
     "format": "prettier --write \"**/*.{js,css,scss,html}\"",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix"
   },
   "repository": {
     "type": "git",
@@ -22,6 +24,9 @@
   "homepage": "https://github.com/radm1la/minishop-js#readme",
   "type": "module",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "prettier": "^3.10.2",
     "sass": "^1.109.0"
   }

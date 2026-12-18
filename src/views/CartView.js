@@ -39,8 +39,6 @@ export class CartView extends View {
     const heading = document.createElement('h1');
     heading.textContent = 'Your cart';
 
-    const summery = document
-
     const cartList = document.createElement('div');
     cartList.className = 'cart-list';
     cartList.innerHTML = getCart().items.map(createCartRow).join('');
@@ -83,7 +81,7 @@ export class CartView extends View {
           )
         })
           .catch((err) => {
-            this, this.showError(err.message, true);
+            this.showError(err.message, true);
           })
         return;
       }
